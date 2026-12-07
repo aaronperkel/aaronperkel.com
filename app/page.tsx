@@ -4,6 +4,7 @@ import { ArrowDown, GitHub, LinkedIn, Mail } from "@/components/Icons";
 import { FeaturedProjects, OtherProjects } from "@/components/ProjectList";
 import { blockGap, btnPrimary, btnSecondary, grid12 } from "@/components/ui";
 import { identity } from "@/data/identity";
+import { featured } from "@/data/projects";
 import { resumeData } from "@/data/resume";
 
 export const metadata: Metadata = {
@@ -11,11 +12,14 @@ export const metadata: Metadata = {
   openGraph: openGraph("/"),
 };
 
+// Counted from the project data so it can't drift from the cards below.
+const liveApps = featured.filter((p) => p.status.startsWith("Live")).length;
+
 const glance = [
   { label: "Now", value: `${identity.currentRole.title}, ${identity.currentRole.org}` },
   { label: "Building", value: `${identity.business}, software for small businesses and nonprofits` },
   { label: "Education", value: `${resumeData.education[0].degree?.split(",")[0]}, UVM, finished in three years` },
-  { label: "Stack", value: identity.stack.join(" · ") },
+  { label: "Shipping", value: `${liveApps} live apps, the largest with ~190 users` },
 ];
 
 const iconLink =
@@ -27,18 +31,30 @@ export default function Home() {
   return (
     <main>
       {/* Hero: the headline and intro take seven columns, the at-a-glance
-          facts the other five, bottom-aligned with the buttons. Every block
+          facts the other five, starting at the headline's cap height. Every block
           below splits on the same line. */}
-      <section className={`wrap ${grid12} gap-y-12 pt-10 md:pt-16 lg:grid-cols-12 lg:items-end`}>
+      <section className={`wrap ${grid12} gap-y-12 pt-10 md:pt-16 lg:grid-cols-12`}>
         <div className="lg:col-span-7">
           <h1 className="text-[clamp(2.75rem,6.5vw,4.75rem)] font-extrabold leading-[0.98] tracking-[-0.04em]">
-            {identity.headline}
+            {/* "full-stack" never breaks at its hyphen */}
+            {identity.headline.split(/(\S+-\S+)/).map((part, i) =>
+              part.includes("-") ? (
+                <span key={i} className="whitespace-nowrap">
+                  {part}
+                </span>
+              ) : (
+                part
+              )
+            )}
           </h1>
           <p className="mt-6 max-w-[35rem] text-lg leading-relaxed text-muted md:text-xl">{identity.intro}</p>
           <div className="mt-8 flex flex-wrap items-center gap-1.5 sm:gap-3">
             <a href={`mailto:${identity.email}`} className={`${btnPrimary} max-sm:px-3.5`}>
               <Mail className="h-[1.1rem] w-[1.1rem]" />
-              Email me
+              {/* The address itself from tablet up, so it can be read and
+                  copied on a machine with no mail app set up. */}
+              <span className="sm:hidden">Email me</span>
+              <span className="max-sm:hidden">{identity.email}</span>
             </a>
             <a href={identity.resumePdf} className={`${btnSecondary} max-sm:px-3.5`}>
               {/* Dropped on narrow phones so the four buttons stay on one row */}
@@ -47,16 +63,16 @@ export default function Home() {
                 Resume<span className="max-sm:sr-only"> (PDF)</span>
               </span>
             </a>
-            <a href={identity.github} aria-label="GitHub" className={iconLink}>
+            <a href={identity.github} aria-label="GitHub" target="_blank" rel="noopener noreferrer" className={iconLink}>
               <GitHub className="h-[1.15rem] w-[1.15rem]" />
             </a>
-            <a href={identity.linkedin} aria-label="LinkedIn" className={iconLink}>
+            <a href={identity.linkedin} aria-label="LinkedIn" target="_blank" rel="noopener noreferrer" className={iconLink}>
               <LinkedIn className="h-[1.15rem] w-[1.15rem]" />
             </a>
           </div>
         </div>
 
-        <aside className="lg:col-span-5">
+        <aside className="lg:col-span-5 lg:pt-3">
           <h2 className="flex items-center gap-2.5 text-[1.05rem] font-bold tracking-[-0.01em]">
             <span
               aria-hidden="true"

@@ -20,11 +20,16 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = findProject((await params).slug);
   if (!project) return {};
+  const image = {
+    url: `/projects/${project.slug}/opengraph-image`,
+    alt: `${project.name} — ${project.tagline}`,
+  };
   return {
     title: `${project.name} – Aaron Perkel`,
     description: `${project.tagline}. ${project.highlights[0]}`,
     alternates: { canonical: `/projects/${project.slug}` },
-    openGraph: openGraph(`/projects/${project.slug}`),
+    openGraph: openGraph(`/projects/${project.slug}`, image),
+    twitter: { card: "summary_large_image", images: [image] },
   };
 }
 

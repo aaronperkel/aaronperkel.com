@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowDown } from "@/components/Icons";
 import Section, { PageHeader } from "@/components/Section";
 import { btnPrimary, lede } from "@/components/ui";
+import { identity } from "@/data/identity";
 import { resumeData, type ContactItem } from "@/data/resume";
 
 export const metadata: Metadata = {
@@ -39,7 +40,13 @@ export default function Resume() {
           {resumeData.contactInfo.map((item) => (
             <li key={item.label}>
               {item.href ? (
-                <a href={item.href} className="inline-block py-1">
+                <a
+                  href={item.href}
+                  {...(item.href.startsWith("http") && item.href !== identity.site
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                  className="inline-block py-1"
+                >
                   {display(item)}
                 </a>
               ) : (
@@ -83,7 +90,7 @@ export default function Resume() {
               </p>
               {project.repo && (
                 <p className="text-[0.9rem]">
-                  <a href={project.repo} className="text-muted">
+                  <a href={project.repo} target="_blank" rel="noopener noreferrer" className="text-muted">
                     {project.repo.replace(/^https?:\/\//, "")}
                   </a>
                 </p>

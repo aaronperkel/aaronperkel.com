@@ -31,7 +31,7 @@ export default function Footer() {
         ))}
         {external.map((l) => (
           <li key={l.href}>
-            <a href={l.href} className={item}>
+            <a href={l.href} target="_blank" rel="noopener noreferrer" className={item}>
               {l.label}
             </a>
           </li>

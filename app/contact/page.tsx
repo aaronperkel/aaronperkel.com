@@ -36,6 +36,7 @@ export default function Contact() {
           <li key={label} className="min-w-0">
             <a
               href={href}
+              {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className="group flex items-center gap-4 rounded-2xl border border-rule bg-surface p-5 text-ink no-underline shadow-[0_1px_2px_rgba(20,32,27,0.04)] transition-[border-color,box-shadow] duration-200 ease-out hover:border-accent hover:shadow-[0_16px_36px_-20px_rgba(20,32,27,0.3)]"
             >
               <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-page text-accent">
