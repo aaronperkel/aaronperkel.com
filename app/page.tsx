@@ -73,15 +73,9 @@ export default function Home() {
         </div>
 
         <aside className="lg:col-span-5 lg:pt-3">
-          <h2 className="flex items-center gap-2.5 text-[1.05rem] font-bold tracking-[-0.01em]">
-            <span
-              aria-hidden="true"
-              className="h-2.5 w-2.5 shrink-0 rounded-full bg-live shadow-[0_0_0_4px_color-mix(in_oklab,var(--color-live)_20%,transparent)]"
-            />
-            Open to full-stack and backend roles
-          </h2>
+          <h2 className="text-[1.05rem] font-bold tracking-[-0.01em]">At a glance</h2>
           <p className="mt-1 text-[0.95rem] text-muted">
-            {identity.location.city}, {identity.location.region} · in person or hybrid
+            {identity.location.city}, {identity.location.region}
           </p>
           <dl className="mt-4 divide-y divide-rule border-y border-rule text-[0.95rem] leading-snug">
             {glance.map((row) => (
@@ -113,7 +107,7 @@ export default function Home() {
         <div className={`${grid12} items-center gap-y-8 rounded-2xl bg-ink p-6 text-page md:p-10 lg:grid-cols-12 lg:p-12`}>
           <div className="lg:col-span-7">
             <h2 className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-bold leading-[1.1] tracking-[-0.03em]">
-              Hiring for a full-stack or backend role?
+              Want to talk about a project?
             </h2>
             <p className="mt-3 max-w-[32rem] text-lg text-[color-mix(in_oklab,var(--color-page)_72%,var(--color-ink))]">
               Email is the best way to reach me. I read everything and reply within a few days, usually sooner.

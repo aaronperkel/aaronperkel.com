@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 // "Work" is the home page's project section, so it lights up there and on
 // every case study. /services lives in the footer and on /about — the nav is
-// for hiring managers.
+// for the work itself.
 const links = [
   { href: "/#work", label: "Work", active: (p: string) => p === "/" || p.startsWith("/projects") },
   { href: "/about", label: "About" },
