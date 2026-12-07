@@ -14,14 +14,14 @@ const external = [
 ];
 
 export default function Footer() {
-  const item = "text-muted no-underline hover:text-ink";
+  const item = "inline-block py-2 text-muted no-underline hover:text-ink";
   return (
     <footer className="wrap mt-16 md:mt-24">
-      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-rule py-8 text-[0.9rem] text-muted">
+      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-rule py-6 text-[0.9rem] text-muted">
       <p>
         © {new Date().getFullYear()} {identity.name} · Burlington, Vermont
       </p>
-      <ul className="flex flex-wrap gap-x-5 gap-y-1">
+      <ul className="flex flex-wrap gap-x-5">
         {internal.map((l) => (
           <li key={l.href}>
             <Link href={l.href} className={item}>
@@ -31,7 +31,7 @@ export default function Footer() {
         ))}
         {external.map((l) => (
           <li key={l.href}>
-            <a href={l.href} className={item}>
+            <a href={l.href} target="_blank" rel="noopener noreferrer" className={item}>
               {l.label}
             </a>
           </li>

@@ -112,14 +112,16 @@ export default function ContactCard() {
                   {row.value}
                 </a>
               </dd>
-              <button
-                type="button"
-                onClick={() => copy(row.label, row.value)}
-                className="font-mono text-[0.8rem] text-muted hover:text-ink hover:underline"
-                aria-label={`Copy ${row.label.toLowerCase()}`}
-              >
-                {copied === row.label ? "copied" : "copy"}
-              </button>
+              <dd>
+                <button
+                  type="button"
+                  onClick={() => copy(row.label, row.value)}
+                  className="-my-2 px-1 py-2 font-mono text-[0.8rem] text-muted hover:text-ink hover:underline"
+                  aria-label={`Copy ${row.label.toLowerCase()}`}
+                >
+                  {copied === row.label ? "copied" : "copy"}
+                </button>
+              </dd>
             </div>
           ))}
         </dl>

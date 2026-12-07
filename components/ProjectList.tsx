@@ -109,7 +109,7 @@ export function OtherProjects() {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 no-underline hover:text-accent"
+                className="-my-2 inline-flex items-center gap-1 py-2 no-underline hover:text-accent"
               >
                 {link.label}
                 <ArrowUpRight className="h-3.5 w-3.5" />

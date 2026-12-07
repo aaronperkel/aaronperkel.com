@@ -16,15 +16,15 @@ export default function Nav() {
   const pathname = usePathname();
 
   return (
-    <nav className="flex items-center gap-1 text-[0.95rem] font-medium">
+    <nav aria-label="Main" className="flex items-center gap-1 text-[0.95rem] font-medium max-sm:gap-0">
       {links.map((link) => {
         const on = link.active ? link.active(pathname) : pathname === link.href;
         return (
           <Link
             key={link.href}
             href={link.href}
-            aria-current={on ? "page" : undefined}
-            className={`rounded-full px-3 py-1.5 no-underline transition-colors duration-150 ${
+            aria-current={on ? (pathname === "/" || !link.active ? "page" : "true") : undefined}
+            className={`rounded-full px-3 py-2 max-sm:px-2 no-underline transition-colors duration-150 ${
               on ? "text-ink" : "text-muted hover:text-ink"
             }`}
           >
@@ -35,7 +35,7 @@ export default function Nav() {
       <Link
         href="/contact"
         aria-current={pathname === "/contact" ? "page" : undefined}
-        className="ml-2 rounded-full border border-rule bg-surface px-4 py-1.5 text-ink no-underline transition-colors duration-150 hover:border-accent max-sm:ml-1 max-sm:px-3"
+        className="ml-2 rounded-full border border-rule bg-surface px-4 py-2 text-ink no-underline transition-colors duration-150 hover:border-accent max-sm:ml-1 max-sm:px-3"
       >
         Contact
       </Link>

@@ -1,5 +1,8 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/Section";
+
+export const metadata: Metadata = { title: "Page not found – Aaron Perkel" };
 
 export default function NotFound() {
   return (
