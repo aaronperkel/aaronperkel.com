@@ -33,7 +33,7 @@ export default function Contact() {
 
       <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
         {rows.map(({ label, value, href, Icon }) => (
-          <li key={label}>
+          <li key={label} className="min-w-0">
             <a
               href={href}
               className="group flex items-center gap-4 rounded-2xl border border-rule bg-surface p-5 text-ink no-underline shadow-[0_1px_2px_rgba(20,32,27,0.04)] transition-[border-color,box-shadow] duration-200 ease-out hover:border-accent hover:shadow-[0_16px_36px_-20px_rgba(20,32,27,0.3)]"

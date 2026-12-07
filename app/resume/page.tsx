@@ -35,10 +35,16 @@ export default function Resume() {
         }
       >
         <p className={`mt-5 ${lede}`}>{resumeData.headline}</p>
-        <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[0.9rem]">
+        <ul className="mt-3 flex flex-wrap gap-x-4 text-[0.9rem]">
           {resumeData.contactInfo.map((item) => (
             <li key={item.label}>
-              {item.href ? <a href={item.href}>{display(item)}</a> : <span className="text-muted">{item.label}</span>}
+              {item.href ? (
+                <a href={item.href} className="inline-block py-1">
+                  {display(item)}
+                </a>
+              ) : (
+                <span className="inline-block py-1 text-muted">{item.label}</span>
+              )}
             </li>
           ))}
         </ul>

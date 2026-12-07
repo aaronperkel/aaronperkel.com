@@ -43,7 +43,7 @@ export default async function ProjectPage({ params }: Props) {
     <main className="wrap pt-8 md:pt-10">
       <Link
         href="/#work"
-        className="inline-flex items-center gap-1.5 text-[0.95rem] font-medium text-muted no-underline hover:text-ink"
+        className="-my-2 inline-flex items-center gap-1.5 py-2 text-[0.95rem] font-medium text-muted no-underline hover:text-ink"
       >
         <ArrowRight className="h-4 w-4 rotate-180" />
         All work
@@ -92,37 +92,41 @@ export default async function ProjectPage({ params }: Props) {
           write-up in the content column. */}
       <div className={`${grid12} mt-12 gap-y-12 border-t border-rule pt-10 md:mt-16 lg:grid-cols-12`}>
         <aside className="lg:col-span-4 lg:pr-8">
-          <dl className="divide-y divide-rule text-[0.95rem] lg:sticky lg:top-8">
-            <div className={fact}>
-              <dt className={factLabel}>Status</dt>
-              <dd className="mt-1 flex items-center gap-2 font-semibold">
-                <StatusDot status={project.status} />
-                {project.status}
-              </dd>
-            </div>
-            <div className={fact}>
-              <dt className={factLabel}>Role</dt>
-              <dd className="mt-1">{project.role}</dd>
-            </div>
-            <div className={fact}>
-              <dt className={factLabel}>Timeline</dt>
-              <dd className="mt-1">{project.timeline}</dd>
-            </div>
-            <div className={fact}>
-              <dt className={factLabel}>Stack</dt>
-              <dd className="mt-2 flex flex-wrap gap-1.5">
-                {project.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-full border border-rule bg-surface px-2.5 py-0.5 font-mono text-[0.75rem] text-ink"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </dd>
-            </div>
-            {project.privateNote && <p className="pt-4 text-[0.9rem] text-muted">{project.privateNote}</p>}
-          </dl>
+          <div className="text-[0.95rem] lg:sticky lg:top-8">
+            <dl className="divide-y divide-rule">
+              <div className={fact}>
+                <dt className={factLabel}>Status</dt>
+                <dd className="mt-1 flex items-center gap-2 font-semibold">
+                  <StatusDot status={project.status} />
+                  {project.status}
+                </dd>
+              </div>
+              <div className={fact}>
+                <dt className={factLabel}>Role</dt>
+                <dd className="mt-1">{project.role}</dd>
+              </div>
+              <div className={fact}>
+                <dt className={factLabel}>Timeline</dt>
+                <dd className="mt-1">{project.timeline}</dd>
+              </div>
+              <div className={fact}>
+                <dt className={factLabel}>Stack</dt>
+                <dd className="mt-2 flex flex-wrap gap-1.5">
+                  {project.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-full border border-rule bg-surface px-2.5 py-0.5 font-mono text-[0.75rem] text-ink"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            </dl>
+            {project.privateNote && (
+              <p className="border-t border-rule pt-4 text-[0.9rem] text-muted">{project.privateNote}</p>
+            )}
+          </div>
         </aside>
 
         <div className="space-y-14 lg:col-span-8">

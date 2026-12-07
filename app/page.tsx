@@ -35,13 +35,14 @@ export default function Home() {
             {identity.headline}
           </h1>
           <p className="mt-6 max-w-[35rem] text-lg leading-relaxed text-muted md:text-xl">{identity.intro}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-2 sm:gap-3">
+          <div className="mt-8 flex flex-wrap items-center gap-1.5 sm:gap-3">
             <a href={`mailto:${identity.email}`} className={`${btnPrimary} max-sm:px-3.5`}>
               <Mail className="h-[1.1rem] w-[1.1rem]" />
               Email me
             </a>
             <a href={identity.resumePdf} className={`${btnSecondary} max-sm:px-3.5`}>
-              <ArrowDown className="h-4 w-4" />
+              {/* Dropped on narrow phones so the four buttons stay on one row */}
+              <ArrowDown className="h-4 w-4 max-[399px]:hidden" />
               <span>
                 Resume<span className="max-sm:sr-only"> (PDF)</span>
               </span>
