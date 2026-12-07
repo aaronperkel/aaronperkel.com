@@ -78,9 +78,9 @@ export default function Home() {
       </section>
 
       <section id="work" className={`wrap scroll-mt-8 ${blockGap}`}>
-        <div className={`${grid12} mb-8 gap-y-2 lg:grid-cols-12 lg:items-baseline`}>
-          <h2 className={`${homeTitle} lg:col-span-7`}>Selected work</h2>
-          <p className="text-muted lg:col-span-5">
+        <div className="mb-8">
+          <h2 className={homeTitle}>Selected work</h2>
+          <p className="mt-2 text-muted">
             Production apps I built and run, each with a write-up of how it works underneath.
           </p>
         </div>
