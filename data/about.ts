@@ -25,9 +25,9 @@ export const aboutData: { pageTitle: string; sections: AboutSection[] } = {
         "I graduated from the University of Vermont with a B.S. in Computer Science and a minor in Mathematics, finishing in three years. Since May 2025 I’ve been a network technician on UVM’s Enterprise Technology Services team. I also run <strong>Aaron Perkel LLC</strong>, building software for small businesses and nonprofits — <a href=\"/services\">see services</a>.",
     },
     {
-      title: "What I’m looking for",
+      title: "What I like working on",
       contentHtml:
-        "A backend or full-stack role in Burlington, in person or hybrid, on a team that ships to real users: owning features from schema to production, with people I can learn from in code review.",
+        "Software that ships to real users: owning a feature from schema to production, and working with people I can learn from in code review.",
     },
     {
       title: "Outside of work",

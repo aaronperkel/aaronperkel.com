@@ -2,7 +2,7 @@ import Link from "next/link";
 import { identity } from "@/data/identity";
 
 // YouTube/Instagram stay in the layout's Person schema (sameAs) but not here:
-// the footer is for the links a hiring manager or client actually wants.
+// the footer is for the links a visitor or client actually wants.
 // Internal links use <Link> so they navigate in place like the header's.
 const internal = [
   { href: "/services", label: "Freelance services" },

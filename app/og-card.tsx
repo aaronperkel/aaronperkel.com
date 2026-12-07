@@ -87,7 +87,7 @@ export async function ogCard({
             {title}
             <span style={{ color: "#b4501c" }}>.</span>
           </div>
-          <div style={{ display: "flex", marginTop: 28, fontSize: 42, lineHeight: 1.25, color: "#55635c" }}>
+          <div style={{ display: "flex", marginTop: 28, fontSize: 40, lineHeight: 1.25, color: "#55635c" }}>
             <Words text={subtitle} />
           </div>
         </div>

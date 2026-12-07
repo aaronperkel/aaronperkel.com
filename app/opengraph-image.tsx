@@ -10,7 +10,7 @@ export const alt = `${identity.name} — ${identity.role.toLowerCase()}`;
 
 export default function OpengraphImage() {
   return ogCard({
-    eyebrow: `Open to full-stack and backend roles · ${identity.location.city}, ${identity.location.region}`,
+    eyebrow: `${identity.business} · ${identity.location.city}, ${identity.location.region}`,
     title: identity.name,
     subtitle: `${identity.role} · ${identity.stack.join(" · ")}`,
   });

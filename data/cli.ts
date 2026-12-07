@@ -73,7 +73,7 @@ export const landing = [
   "",
   ...wrap(identity.intro),
   "",
-  ...wrap(identity.lookingFor),
+  ...wrap(identity.now),
   "",
   section("links"),
   "",
