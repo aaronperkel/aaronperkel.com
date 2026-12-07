@@ -5,12 +5,11 @@ import { budgetOptions, timelineOptions } from "@/data/services";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-const label = "block font-mono text-[0.8rem] font-medium uppercase tracking-[0.15em] text-muted";
+const label = "block text-[0.95rem] font-semibold text-ink";
 
-// Inputs stay on the page background with a hairline border, like every other
-// rule on the site. Focus rings come from the global :focus-visible rule.
+// Inputs are white fields with a hairline border on the page background. Focus rings come from the global :focus-visible rule.
 const field =
-  "mt-2 w-full rounded-none border border-rule bg-page px-3 py-2 font-serif text-[0.95rem] text-ink";
+  "mt-2 w-full rounded-xl border border-rule bg-surface px-3.5 py-2.5 font-sans text-base text-ink transition-colors hover:border-[color-mix(in_oklab,var(--color-ink)_30%,var(--color-rule))]";
 
 export default function InquiryForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -56,7 +55,7 @@ export default function InquiryForm() {
 
   if (status === "sent") {
     return (
-      <p className="mt-6 border border-rule px-4 py-5" role="status">
+      <p className="mt-6 rounded-2xl border border-rule bg-surface px-5 py-5" role="status">
         Thanks — I got it. I’ll reply within a few days, usually sooner.
       </p>
     );
@@ -127,19 +126,19 @@ export default function InquiryForm() {
           <button
             type="submit"
             disabled={status === "sending"}
-            className="border border-ink bg-ink px-5 py-2 font-mono text-[0.85rem] text-page transition-opacity hover:opacity-80 disabled:opacity-50"
+            className="rounded-full bg-accent px-6 py-2.5 text-[0.95rem] font-semibold text-accent-ink transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             {status === "sending" ? "Sending…" : "Send inquiry"}
           </button>
 
-          <p aria-live="polite" className="font-mono text-[0.8rem] text-muted">
+          <p aria-live="polite" className="text-[0.9rem] text-muted">
             {status === "error" ? error : ""}
           </p>
         </div>
       </form>
 
       {/* Always visible, so the page still works with JS off or the API down. */}
-      <p className="mt-6 font-mono text-[0.8rem] text-muted">
+      <p className="mt-6 text-[0.9rem] text-muted">
         Prefer email? <a href="mailto:me@aaronperkel.com">me@aaronperkel.com</a>
       </p>
     </>

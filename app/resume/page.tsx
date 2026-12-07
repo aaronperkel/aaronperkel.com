@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { openGraph } from "@/app/og";
 import Link from "next/link";
+import { ArrowDown } from "@/components/Icons";
+import Section, { PageHeader } from "@/components/Section";
+import { btnPrimary, lede } from "@/components/ui";
 import { resumeData, type ContactItem } from "@/data/resume";
 
 export const metadata: Metadata = {
@@ -11,103 +14,100 @@ export const metadata: Metadata = {
   openGraph: openGraph("/resume"),
 };
 
-const sectionLabel =
-  "mb-4 font-mono text-[0.8rem] font-medium uppercase tracking-[0.15em] text-muted";
-const dashLi = "relative mb-1.5 pl-5 before:absolute before:left-0 before:text-muted before:content-['–']";
-
 // Same display rule as the PDF: linked items show the bare host/path.
 const display = (item: ContactItem) =>
   item.href?.startsWith("http") ? item.href.replace(/^https?:\/\//, "") : item.label;
 
+const bullet = "flex gap-3.5";
+const tick = <span aria-hidden="true" className="mt-[0.75em] h-px w-3 shrink-0 bg-accent" />;
+const date = "font-mono text-[0.8rem] text-muted";
+
 export default function Resume() {
   return (
-    <main className="py-14">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <div>
-          <h1 className="text-[2rem] font-semibold leading-tight">Resume</h1>
-          <p className="mt-1 text-muted">{resumeData.headline}</p>
+    <main className="wrap">
+      <PageHeader title="Resume">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-6">
+          <p className={lede}>{resumeData.headline}</p>
+          <a href="/resume.pdf" className={btnPrimary}>
+            <ArrowDown className="h-4 w-4" />
+            Download PDF
+          </a>
         </div>
-        <a href="/resume.pdf" className="font-mono text-[0.85rem]">
-          resume.pdf ↓
-        </a>
-      </div>
-
-      <section className="mt-8">
-        <h2 className={sectionLabel}>Contact</h2>
-        <ul className="flex flex-wrap gap-x-2 gap-y-1 font-mono text-[0.85rem]">
-          {resumeData.contactInfo.map((item, i) => (
-            <li key={item.label} className="flex gap-x-2">
-              {i > 0 && <span className="text-muted">·</span>}
-              {item.href ? <a href={item.href}>{display(item)}</a> : item.label}
+        <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-[0.95rem]">
+          {resumeData.contactInfo.map((item) => (
+            <li key={item.label}>
+              {item.href ? <a href={item.href}>{display(item)}</a> : <span className="text-muted">{item.label}</span>}
             </li>
           ))}
         </ul>
-      </section>
+      </PageHeader>
 
-      <section className="mt-10">
-        <h2 className={sectionLabel}>Experience</h2>
-        {resumeData.experience.map((job) => (
-          <article key={job.title} className="mb-7">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-              <h3 className="font-semibold">{job.title}</h3>
-              <time className="font-mono text-[0.8rem] text-muted">{job.time}</time>
-            </div>
-            {job.location && <p className="text-[0.95rem] text-muted">{job.location}</p>}
-            {job.details && job.details.length > 0 && (
-              <ul className="mt-2">
-                {job.details.map((detail, i) => (
-                  <li key={i} className={dashLi}>
-                    {detail}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </article>
-        ))}
-      </section>
-
-      <section className="mt-10">
-        <h2 className={sectionLabel}>Projects</h2>
-        <ul>
-          {resumeData.projects.map((project) => (
-            <li key={project.name} className={dashLi}>
-              <Link href={project.link}>{project.name}</Link>
-              {project.repo && (
-                <>
-                  {" "}
-                  (<a href={project.repo}>{project.repo.replace(/^https?:\/\//, "")}</a>)
-                </>
+      <Section title="Experience">
+        <div className="space-y-9">
+          {resumeData.experience.map((job) => (
+            <article key={job.title}>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="text-lg font-bold tracking-[-0.015em]">{job.title}</h3>
+                <time className={date}>{job.time}</time>
+              </div>
+              {job.location && <p className="text-muted">{job.location}</p>}
+              {job.details && job.details.length > 0 && (
+                <ul className="mt-3 space-y-2">
+                  {job.details.map((detail, i) => (
+                    <li key={i} className={bullet}>
+                      {tick}
+                      <span>{detail}</span>
+                    </li>
+                  ))}
+                </ul>
               )}
-              {project.description && <> — {project.description}</>}
-            </li>
+            </article>
           ))}
-        </ul>
-      </section>
-      <section className="mt-10">
-        <h2 className={sectionLabel}>Skills</h2>
-        <ul>
-          {resumeData.skills.map((group) => (
-            <li key={group.category} className={dashLi}>
-              <strong className="font-semibold">{group.category}:</strong>{" "}
-              {group.items.join(", ")}
-            </li>
-          ))}
-        </ul>
-      </section>
+        </div>
+      </Section>
 
-      <section className="mt-10">
-        <h2 className={sectionLabel}>Education</h2>
-        {resumeData.education.map((edu) => (
-          <article key={edu.institution} className="mb-4">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-              <h3 className="font-semibold">{edu.institution}</h3>
-              <time className="font-mono text-[0.8rem] text-muted">{edu.time}</time>
+      <Section title="Projects">
+        <ul className="space-y-5">
+          {resumeData.projects.map((project) => (
+            <li key={project.name}>
+              <p className="text-lg font-bold tracking-[-0.015em]">
+                <Link href={project.link}>{project.name}</Link>
+              </p>
+              {project.repo && (
+                <p className="text-[0.9rem]">
+                  <a href={project.repo} className="text-muted">
+                    {project.repo.replace(/^https?:\/\//, "")}
+                  </a>
+                </p>
+              )}
+              {project.description && <p className="mt-1.5">{project.description}</p>}
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section title="Skills">
+        <dl className="space-y-4">
+          {resumeData.skills.map((group) => (
+            <div key={group.category}>
+              <dt className="font-bold">{group.category}</dt>
+              <dd className="mt-1 text-muted">{group.items.join(", ")}</dd>
             </div>
-            {edu.degree && <p className="text-[0.95rem] text-muted">{edu.degree}</p>}
+          ))}
+        </dl>
+      </Section>
+
+      <Section title="Education">
+        {resumeData.education.map((edu) => (
+          <article key={edu.institution}>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 className="text-lg font-bold tracking-[-0.015em]">{edu.institution}</h3>
+              <time className={date}>{edu.time}</time>
+            </div>
+            {edu.degree && <p className="text-muted">{edu.degree}</p>}
           </article>
         ))}
-      </section>
-
+      </Section>
     </main>
   );
 }

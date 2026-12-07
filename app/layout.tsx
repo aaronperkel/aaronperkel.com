@@ -10,13 +10,10 @@ import "./globals.css";
 
 // Self-hosted from committed files (Fontsource latin-subset woff2) rather than
 // next/font/google so builds never depend on reaching Google Fonts.
-const plexSerif = localFont({
-  variable: "--font-plex-serif",
-  src: [
-    { path: "../assets/fonts/ibm-plex-serif-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "../assets/fonts/ibm-plex-serif-latin-600-normal.woff2", weight: "600", style: "normal" },
-  ],
-  adjustFontFallback: "Times New Roman",
+const schibsted = localFont({
+  variable: "--font-schibsted",
+  src: [{ path: "../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2", weight: "400 900", style: "normal" }],
+  adjustFontFallback: "Arial",
 });
 
 const plexMono = localFont({
@@ -53,10 +50,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
-  ],
+  themeColor: "#f3f5f2",
+  colorScheme: "light",
 };
 
 // Deliberately no street address, birth date, or other PII here — this JSON
@@ -107,9 +102,9 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${plexSerif.variable} ${plexMono.variable}`}
+      className={`${schibsted.variable} ${plexMono.variable}`}
     >
-      <body className="mx-auto flex min-h-svh max-w-[44rem] flex-col px-6 font-serif max-md:px-5">
+      <body className="flex min-h-svh flex-col font-sans text-[1.0625rem]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}

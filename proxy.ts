@@ -17,7 +17,7 @@ const cliPages: Record<string, string> = {
 // URLs, the former modal's shareable URLs). Match the name or a former name —
 // ignoring case, accents, and the non-breaking spaces the PHP site used — and
 // send it to the project's page. Other projects have no page; they anchor
-// into /projects. Unknown names land on /projects.
+// into the home page's work section. Unknown names land on /#work.
 const normalize = (s: string) =>
   s
     .normalize("NFD")
@@ -39,8 +39,8 @@ function projectRedirect(req: NextRequest) {
 
   const url = req.nextUrl.clone();
   url.search = "";
-  url.pathname = page ? `/projects/${page.slug}` : "/projects";
-  url.hash = other ? other.slug : "";
+  url.pathname = page ? `/projects/${page.slug}` : "/";
+  url.hash = page ? "" : other ? other.slug : "work";
   return NextResponse.redirect(url, 308);
 }
 

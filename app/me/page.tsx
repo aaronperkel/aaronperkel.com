@@ -15,10 +15,9 @@ export const metadata: Metadata = {
 
 export default function Me() {
   return (
-    <main className="py-14">
-      <p className="font-mono text-[0.85rem] text-muted">Contact card</p>
-      <h1 className="mt-2 text-[2rem] font-semibold leading-tight">{contact.name}</h1>
-      <p className="mt-4 max-w-[38rem]">{contact.tagline}</p>
+    <main className="wrap max-w-[48rem] py-14">
+      <h1 className="text-[clamp(2.5rem,5.5vw,4rem)] font-extrabold leading-[1] tracking-[-0.04em]">{contact.name}</h1>
+      <p className="mt-4 max-w-[38rem] text-lg text-muted">{contact.tagline}</p>
       <ContactCard />
     </main>
   );

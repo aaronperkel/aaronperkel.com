@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { openGraph } from "@/app/og";
 import Link from "next/link";
 import InquiryForm from "@/components/InquiryForm";
+import Section, { PageHeader } from "@/components/Section";
+import { lede } from "@/components/ui";
 import { servicesData } from "@/data/services";
 
 export const metadata: Metadata = {
@@ -12,10 +14,6 @@ export const metadata: Metadata = {
   openGraph: openGraph("/services"),
 };
 
-const sectionLabel =
-  "mb-3 font-mono text-[0.8rem] font-medium uppercase tracking-[0.15em] text-muted";
-const dashLi =
-  "relative mb-2 pl-5 before:absolute before:left-0 before:text-muted before:content-['–']";
 
 // Same PII posture as the Person schema in app/layout.tsx: city/state only.
 const businessSchema = {
@@ -37,58 +35,58 @@ const businessSchema = {
 
 export default function Services() {
   return (
-    <main className="py-14">
+    <main className="wrap">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema) }}
       />
 
-      <h1 className="text-[2rem] font-semibold leading-tight">{servicesData.pageTitle}</h1>
-      <p className="mt-4 max-w-[38rem]">{servicesData.intro}</p>
-      <p className="mt-4 max-w-[38rem] font-mono text-[0.85rem] text-muted">
-        {servicesData.availability}
-      </p>
+      <PageHeader title={servicesData.pageTitle}>
+        <p className={`mt-5 ${lede}`}>{servicesData.intro}</p>
+        <p className="mt-4 max-w-[38rem] text-[0.95rem] text-muted">{servicesData.availability}</p>
+      </PageHeader>
 
-      <section className="mt-10">
-        <h2 className={sectionLabel}>What I build</h2>
-        {servicesData.build.map((item) => (
-          <article key={item.title} className="mb-5">
-            <h3 className="font-semibold">{item.title}</h3>
-            <p className="text-[0.95rem] text-muted">{item.body}</p>
-          </article>
-        ))}
-      </section>
+      <Section title="What I build">
+        <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+          {servicesData.build.map((item) => (
+            <article key={item.title}>
+              <h3 className="font-bold tracking-[-0.01em]">{item.title}</h3>
+              <p className="mt-1 text-[0.95rem] text-muted">{item.body}</p>
+            </article>
+          ))}
+        </div>
+      </Section>
 
-      <section className="mt-10">
-        <h2 className={sectionLabel}>How I work</h2>
-        <ul>
+      <Section title="How I work">
+        <ol className="space-y-3">
           {servicesData.process.map((step, i) => (
-            <li key={i} className={dashLi}>
-              {step}
+            <li key={i} className="flex gap-3.5">
+              <span aria-hidden="true" className="mt-[0.75em] h-px w-3 shrink-0 bg-accent" />
+              <span>{step}</span>
             </li>
           ))}
-        </ul>
-      </section>
+        </ol>
+      </Section>
 
-      <section className="mt-10">
-        <h2 className={sectionLabel}>Recent work</h2>
+      <Section title="Recent work">
         {servicesData.proofHtml.map((html, i) => (
           <p
             key={i}
-            className={i > 0 ? "mt-3" : undefined}
+            className={`max-w-[42rem] ${i > 0 ? "mt-3" : ""}`}
             dangerouslySetInnerHTML={{ __html: html }}
           />
         ))}
-        <p className="mt-3 font-mono text-[0.85rem]">
-          <Link href="/">See more of what I’ve built →</Link>
+        <p className="mt-4 font-semibold">
+          <Link href="/#work">See more of what I’ve built →</Link>
         </p>
-      </section>
+      </Section>
 
-      <section className="mt-10 border-t border-rule pt-10">
-        <h2 className={sectionLabel}>Get in touch</h2>
+      <Section title="Get in touch">
         <p className="max-w-[38rem]">{servicesData.formIntro}</p>
-        <InquiryForm />
-      </section>
+        <div className="max-w-[36rem]">
+          <InquiryForm />
+        </div>
+      </Section>
     </main>
   );
 }
