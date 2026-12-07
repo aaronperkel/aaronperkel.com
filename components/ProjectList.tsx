@@ -44,7 +44,7 @@ export default function ProjectList() {
             </h3>
             <p className="mt-0.5 text-[0.9rem] text-muted">{project.tagline}</p>
             <p className="mt-1 font-mono text-[0.75rem] text-muted">
-              {project.status.split(";")[0]} · {project.stack.slice(0, 3).join(", ")}
+              {project.card}
             </p>
           </article>
         ))}

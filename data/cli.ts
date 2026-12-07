@@ -73,6 +73,8 @@ export const landing = [
   "",
   ...wrap(identity.intro),
   "",
+  ...wrap(identity.lookingFor),
+  "",
   section("links"),
   "",
   row("web", identity.site),

@@ -51,6 +51,21 @@ export default async function ProjectPage({ params }: Props) {
       </p>
       <h1 className="mt-2 text-[2rem] font-semibold leading-tight">{project.name}</h1>
       <p className="mt-2 max-w-[38rem] text-muted">{project.tagline}</p>
+      {project.links.length > 0 ? (
+        <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[0.85rem]">
+          {project.links.map((link) => (
+            <li key={link.href}>
+              <a href={link.href} target="_blank" rel="noopener noreferrer">
+                {link.label} ↗
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        project.privateNote && (
+          <p className="mt-4 font-mono text-[0.85rem] text-muted">Private client project</p>
+        )
+      )}
 
       {project.image && (
         <Image
@@ -91,6 +106,14 @@ export default async function ProjectPage({ params }: Props) {
         <h2 className={sectionLabel}>Overview</h2>
         <p>{project.overview}</p>
       </section>
+
+      {project.story && (
+        <section className="mt-10">
+          <h2 className={sectionLabel}>A problem worth telling</h2>
+          <h3 className="font-semibold">{project.story.title}</h3>
+          <p>{project.story.body}</p>
+        </section>
+      )}
 
       <section className="mt-10">
         <h2 className={sectionLabel}>How it works</h2>

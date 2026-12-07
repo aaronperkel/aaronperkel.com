@@ -17,6 +17,7 @@ export default function Home() {
       <section className="py-14">
         <h1 className="text-[2rem] font-semibold leading-tight">{identity.headline}</h1>
         <p className="mt-4 max-w-[38rem]">{identity.intro}</p>
+        <p className="mt-3 max-w-[38rem]">{identity.lookingFor}</p>
         <ul className="mt-6 flex flex-wrap gap-x-2 gap-y-1 font-mono text-[0.85rem]">
           {[
             { href: `mailto:${identity.email}`, label: identity.email },
