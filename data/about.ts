@@ -12,7 +12,7 @@ export const aboutData: { pageTitle: string; sections: AboutSection[] } = {
     {
       title: "What I build",
       contentHtml:
-        "I’m a full-stack developer in Burlington, Vermont. I build web apps for real users: registration and payments for a nonprofit, a bill-splitting app households use every month, a sublet marketplace for UVM students, and a storefront that takes real orders. Most of it is Next.js and TypeScript on Postgres, and the parts I like best are underneath — data models, auth, payments, and the jobs that run when nobody’s watching. <a href=\"/projects\">See the case studies</a>.",
+        "I’m a full-stack developer in Burlington, Vermont. I build web apps for real users: registration and payments for a nonprofit, a bill-splitting app households use every month, a sublet marketplace for UVM and Champlain students, and a storefront that takes real orders. Most of it is Next.js and TypeScript on Postgres, and the parts I like best are underneath — data models, auth, payments, and the jobs that run when nobody’s watching. <a href=\"/projects\">See the case studies</a>.",
     },
     {
       title: "How I work",
@@ -27,7 +27,7 @@ export const aboutData: { pageTitle: string; sections: AboutSection[] } = {
     {
       title: "What I’m looking for",
       contentHtml:
-        "A backend or full-stack role on a team that ships to real users — owning features from schema to production, with people I can learn from in code review.",
+        "A backend or full-stack role in Burlington, in person or hybrid, on a team that ships to real users: owning features from schema to production, with people I can learn from in code review.",
     },
     {
       title: "Outside of work",

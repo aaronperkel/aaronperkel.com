@@ -3,16 +3,15 @@
 import { useEffect, useState } from "react";
 import { contact, foundMailto, fullAddress, mapsUrl, phoneDigits } from "@/data/contact";
 
-// Bordered, square, mono — the same vocabulary as the inquiry form's inputs
-// and submit button, so this page reads as part of the site rather than a
+// Rounded pills, the same vocabulary as the rest of the site's buttons, so this page reads as part of the site rather than a
 // standalone widget. Filled ("primary") is reserved for the one action that
 // matters most to someone holding a lost bag: calling.
 const button =
-  "inline-flex items-center justify-center border border-rule bg-page px-3 py-2 font-mono text-[0.85rem] text-ink no-underline transition-colors hover:border-ink disabled:opacity-50";
+  "inline-flex items-center justify-center rounded-full border border-rule bg-surface px-4 py-2 text-[0.95rem] font-semibold text-ink no-underline transition-colors hover:border-ink disabled:opacity-50";
 const primary =
-  "inline-flex items-center justify-center border border-ink bg-ink px-3 py-2 font-mono text-[0.85rem] text-page no-underline transition-opacity hover:opacity-80";
+  "inline-flex items-center justify-center rounded-full bg-accent px-4 py-2 text-[0.95rem] font-semibold text-accent-ink no-underline transition-opacity hover:opacity-90";
 const sectionLabel =
-  "mb-3 font-mono text-[0.8rem] font-medium uppercase tracking-[0.15em] text-muted";
+  "mb-3 text-[1.375rem] font-bold tracking-[-0.025em]";
 
 const rows = [
   { label: "Phone", value: contact.phone, href: `tel:${phoneDigits}` },

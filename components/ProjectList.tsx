@@ -1,75 +1,123 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Lock } from "@/components/Icons";
+import { card, grid12 } from "@/components/ui";
 import { featured, otherProjects } from "@/data/projects";
 
-// Featured case-study cards plus the compact "Other projects" list. Shared by
-// the home page and /projects so the two can't disagree.
+// The home page's work section: one wide row per featured project, then the
+// smaller ones. The screenshot leads; the copy beside it says what happened.
 
-const sectionLabel =
-  "font-mono text-[0.8rem] font-medium uppercase tracking-[0.15em] text-muted";
-const external = { target: "_blank", rel: "noopener noreferrer" };
-
-export default function ProjectList() {
+export function StatusDot({ status }: { status: string }) {
+  const live = status.startsWith("Live");
   return (
-    <>
-      <div className="grid grid-cols-2 gap-x-6 gap-y-9 max-sm:grid-cols-1">
-        {featured.map((project) => (
-          <article key={project.slug} className="group relative">
-            {project.image ? (
-              <Image
-                src={project.image}
-                alt=""
-                width={640}
-                height={427}
-                sizes="(max-width: 640px) 100vw, 316px"
-                className="aspect-[3/2] w-full rounded-[3px] border border-rule object-cover"
-              />
-            ) : (
-              // No screenshot yet (private client app): a typographic stand-in.
-              <div
-                aria-hidden="true"
-                className="flex aspect-[3/2] w-full items-center justify-center rounded-[3px] border border-rule px-6 text-center font-mono text-[0.85rem] text-muted"
-              >
-                {project.name}
-              </div>
-            )}
-            <h3 className="mt-2.5 font-semibold group-hover:underline group-hover:underline-offset-4">
-              {/* Stretched link: the whole card is clickable */}
-              <Link
-                href={`/projects/${project.slug}`}
-                className="text-ink no-underline after:absolute after:inset-0"
-              >
-                {project.name}
-              </Link>
-            </h3>
-            <p className="mt-0.5 text-[0.9rem] text-muted">{project.tagline}</p>
-            <p className="mt-1 font-mono text-[0.75rem] text-muted">
-              {project.status.split(";")[0]} · {project.stack.slice(0, 3).join(", ")}
-            </p>
-          </article>
-        ))}
-      </div>
+    <span
+      aria-hidden="true"
+      className={`inline-block h-2 w-2 shrink-0 rounded-full ${
+        live ? "bg-live shadow-[0_0_0_3px_color-mix(in_oklab,var(--color-live)_22%,transparent)]" : "border-[1.5px] border-accent"
+      }`}
+    />
+  );
+}
 
-      <h3 className={`mt-14 mb-4 ${sectionLabel}`}>Other projects</h3>
-      <ul>
-        {otherProjects.map((project) => (
-          <li key={project.slug} id={project.slug} className="mb-4 scroll-mt-6">
-            <span className="font-semibold">{project.name}</span>
-            <span className="text-muted"> — </span>
-            <span className="text-[0.95rem] text-muted">{project.summary}</span>{" "}
-            <span className="font-mono text-[0.8rem]">
-              {project.links.map((link, i) => (
-                <span key={link.href}>
-                  {i > 0 && <span className="text-muted"> · </span>}
-                  <a href={link.href} {...external}>
-                    {link.label}
-                  </a>
-                </span>
-              ))}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </>
+export function FeaturedProjects() {
+  return (
+    <ol className="space-y-6">
+      {featured.map((project, i) => (
+        <li key={project.slug}>
+          {/* The card is the page grid again: screenshot flush in the first
+              seven columns, copy in the last five, so every card's text
+              starts on the hero's split line. */}
+          <article
+            className={`${card} ${grid12} group relative overflow-hidden transition-[box-shadow,border-color] duration-200 ease-out hover:border-[color-mix(in_oklab,var(--color-ink)_22%,var(--color-rule))] hover:shadow-[0_1px_2px_rgba(20,32,27,0.05),0_24px_48px_-20px_rgba(20,32,27,0.28)] lg:grid-cols-12`}
+          >
+            <div className="overflow-hidden border-b border-rule lg:col-span-7 lg:border-r lg:border-b-0">
+              {project.image && (
+                <Image
+                  src={project.image}
+                  alt={`${project.name} screenshot`}
+                  width={1280}
+                  height={854}
+                  sizes="(max-width: 1024px) 100vw, 620px"
+                  priority={i === 0}
+                  className="aspect-[3/2] h-full w-full object-cover object-left-top transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+                />
+              )}
+            </div>
+            <div className="flex flex-col p-6 lg:col-span-5 lg:py-8 lg:pr-8 lg:pl-0">
+              <p className="flex items-center gap-2 text-[0.9rem] font-medium text-muted">
+                <StatusDot status={project.status} />
+                {project.card}
+              </p>
+              <h3 className="mt-3 text-[1.75rem] font-bold leading-[1.1] tracking-[-0.03em]">
+                {/* Stretched link: the whole card is clickable */}
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="text-ink no-underline after:absolute after:inset-0 after:rounded-2xl"
+                >
+                  {project.name}
+                </Link>
+              </h3>
+              <p className="mt-2 text-lg leading-snug text-muted">{project.tagline}</p>
+              <ul className="mt-5 space-y-2 border-t border-rule pt-5 text-[0.95rem] leading-normal">
+                {project.highlights.slice(0, 2).map((h) => (
+                  <li key={h} className="flex gap-3">
+                    <span aria-hidden="true" className="mt-[0.7em] h-px w-3 shrink-0 bg-accent" />
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+              {/* Pinned to the bottom so the call to action sits on the same
+                  line in every card, whatever the copy length. */}
+              <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 pt-6">
+                <p className="inline-flex items-center gap-1.5 font-semibold text-accent">
+                  Read the case study
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-1" />
+                </p>
+                {project.privateNote && (
+                  <p className="flex items-center gap-1.5 text-[0.85rem] text-muted">
+                    <Lock className="h-3.5 w-3.5" /> Private client code
+                  </p>
+                )}
+              </div>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+// Ruled rows on the same split as the cards: what it is on the left, where
+// to find it on the right.
+export function OtherProjects() {
+  return (
+    <ul className="border-t border-rule">
+      {otherProjects.map((project) => (
+        <li
+          key={project.slug}
+          id={project.slug}
+          className={`${grid12} scroll-mt-8 gap-y-3 border-b border-rule py-6 lg:grid-cols-12 lg:items-baseline`}
+        >
+          <div className="lg:col-span-7">
+            <h3 className="text-lg font-bold tracking-[-0.015em]">{project.name}</h3>
+            <p className="mt-1.5 text-[0.95rem] text-muted">{project.summary}</p>
+          </div>
+          <p className="flex gap-4 text-[0.9rem] font-semibold lg:col-span-5">
+            {project.links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 no-underline hover:text-accent"
+              >
+                {link.label}
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            ))}
+          </p>
+        </li>
+      ))}
+    </ul>
   );
 }

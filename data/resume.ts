@@ -52,7 +52,7 @@ export const resumeData = {
       location: "Burlington, VT",
       time: "Jun 2026 – Present",
       details: [
-        "Building registration and Stripe payments for a nonprofit Irish dance org (~1,000 dancer registrations/yr, first season 2027): webhook-driven payment state, idempotent off-session waitlist charges, business rules enforced in Postgres; 87 test files including Playwright E2E",
+        "Building registration and Stripe payments for a nonprofit Irish dance org (~1,000 dancer registrations/yr, first season 2027): webhook-driven payment state, idempotent off-session waitlist charges, business rules enforced in Postgres; 102 test files including Playwright E2E",
         "Built and run iocongraphics.com for an independent art studio: order intake, a live order queue with email notifications, moderated reviews, and an owner-run admin portal",
         "Own every engagement end to end: scoping and contracts, schema, migrations, deploys, and support",
       ],
@@ -89,7 +89,7 @@ export const resumeData = {
       name: "Catamount Sublets",
       repo: "https://github.com/Aaron-Perkel-LLC/catamount-sublets",
       description:
-        "141 UVM students, 75 listings. Rebuilt my 2025 PHP app as Next.js + Postgres (Drizzle, Neon); NetID-restricted email OTP replaced CAS SSO; migrated 44 listings and 199 photos in a ~20-min live cutover; CI with 36 test files.",
+        "~190 users, 93 listings. Rebuilt my 2025 PHP app as Next.js + Postgres (Drizzle, Neon); migrated every listing and photo in an 18-min live cutover; public, community, and student access enforced in one data layer with a CI leak check; 100+ test files.",
     },
     {
       link: "/projects/lejer",

@@ -1,24 +1,42 @@
+import Link from "next/link";
 import { identity } from "@/data/identity";
 
 // YouTube/Instagram stay in the layout's Person schema (sameAs) but not here:
 // the footer is for the links a hiring manager or client actually wants.
-const links = [
-  { href: `mailto:${identity.email}`, label: identity.email },
-  { href: "/services", label: "services" },
-  { href: identity.github, label: "github" },
-  { href: identity.linkedin, label: "linkedin" },
+// Internal links use <Link> so they navigate in place like the header's.
+const internal = [
+  { href: "/services", label: "Freelance services" },
+  { href: "/resume", label: "Resume" },
+];
+const external = [
+  { href: identity.github, label: "GitHub" },
+  { href: identity.linkedin, label: "LinkedIn" },
 ];
 
 export default function Footer() {
+  const item = "text-muted no-underline hover:text-ink";
   return (
-    <footer className="mt-16 flex flex-wrap items-center justify-between gap-2 border-t border-rule py-6 font-mono text-[0.8rem] text-muted">
-      <p>© {new Date().getFullYear()} {identity.name}</p>
-      <div className="flex flex-wrap gap-x-4 gap-y-1">
-        {links.map((s) => (
-          <a key={s.label} href={s.href} className="text-muted no-underline hover:text-ink hover:underline">
-            {s.label}
-          </a>
+    <footer className="wrap mt-16 md:mt-24">
+      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-rule py-8 text-[0.9rem] text-muted">
+      <p>
+        © {new Date().getFullYear()} {identity.name} · Burlington, Vermont
+      </p>
+      <ul className="flex flex-wrap gap-x-5 gap-y-1">
+        {internal.map((l) => (
+          <li key={l.href}>
+            <Link href={l.href} className={item}>
+              {l.label}
+            </Link>
+          </li>
         ))}
+        {external.map((l) => (
+          <li key={l.href}>
+            <a href={l.href} className={item}>
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
       </div>
     </footer>
   );

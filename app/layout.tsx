@@ -10,13 +10,10 @@ import "./globals.css";
 
 // Self-hosted from committed files (Fontsource latin-subset woff2) rather than
 // next/font/google so builds never depend on reaching Google Fonts.
-const plexSerif = localFont({
-  variable: "--font-plex-serif",
-  src: [
-    { path: "../assets/fonts/ibm-plex-serif-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "../assets/fonts/ibm-plex-serif-latin-600-normal.woff2", weight: "600", style: "normal" },
-  ],
-  adjustFontFallback: "Times New Roman",
+const schibsted = localFont({
+  variable: "--font-schibsted",
+  src: [{ path: "../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2", weight: "400 900", style: "normal" }],
+  adjustFontFallback: "Arial",
 });
 
 const plexMono = localFont({
@@ -37,7 +34,7 @@ export const metadata: Metadata = {
       { url: "/img/favicon-96x96.png", sizes: "96x96", type: "image/png" },
     ],
     apple: [{ url: "/img/apple-touch-icon.png", sizes: "180x180" }],
-    other: [{ rel: "mask-icon", url: "/img/favicon.svg", color: "#171717" }],
+    other: [{ rel: "mask-icon", url: "/img/favicon.svg", color: "#14201b" }],
   },
   manifest: "/img/site.webmanifest",
   appleWebApp: {
@@ -47,16 +44,17 @@ export const metadata: Metadata = {
   },
   // Pages override this with their own openGraph("/path") for a correct og:url.
   openGraph: openGraph("/"),
+  // X reads og:title/og:description when twitter: ones are absent, so only
+  // the card type and the shared image are set here.
   twitter: {
     card: "summary_large_image",
+    images: [{ url: "/opengraph-image", alt: `${identity.name} — ${identity.role.toLowerCase()}` }],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
-  ],
+  themeColor: "#f3f5f2",
+  colorScheme: "light",
 };
 
 // Deliberately no street address, birth date, or other PII here — this JSON
@@ -107,9 +105,9 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${plexSerif.variable} ${plexMono.variable}`}
+      className={`${schibsted.variable} ${plexMono.variable}`}
     >
-      <body className="mx-auto flex min-h-svh max-w-[44rem] flex-col px-6 font-serif max-md:px-5">
+      <body className="flex min-h-svh flex-col font-sans text-[1.0625rem]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}

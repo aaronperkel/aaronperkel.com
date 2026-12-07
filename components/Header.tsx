@@ -4,17 +4,14 @@ import Nav from "@/components/Nav";
 
 export default function Header() {
   return (
-    <header className="flex items-center justify-between gap-4 border-b border-rule py-5">
-      <Link
-        href="/"
-        className="flex items-center gap-3 font-semibold text-ink no-underline"
-      >
+    <header className="wrap flex items-center justify-between gap-4 py-5">
+      <Link href="/" className="flex items-center gap-3 font-bold tracking-[-0.01em] text-ink no-underline">
         <Image
           src="/img/headshot.webp"
           alt=""
           width={36}
           height={36}
-          className="h-9 w-9 rounded-full"
+          className="h-9 w-9 shrink-0 rounded-full ring-1 ring-rule"
           priority
         />
         {/* Visually hidden on phones so the nav fits on one line; the avatar

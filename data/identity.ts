@@ -11,7 +11,10 @@ export const identity = {
   // Home-page H1.
   headline: "I’m Aaron, a full-stack developer.",
   intro:
-    "I build and run production web apps on Next.js, TypeScript, and Postgres — the auth, payments, and data models underneath, not just the UI. Right now that’s registration and payments for a nonprofit Irish dance organization, a multi-tenant bill-splitting app, and a sublet marketplace for UVM students. By day I’m a network technician at UVM; I also run Aaron Perkel LLC.",
+    "I build and run production web apps on Next.js, TypeScript, and Postgres, and I care most about what’s underneath: data models, auth, payments, and the jobs that run when nobody’s watching. Three of my apps are live with real users, including a sublet marketplace used by nearly 190 UVM and Champlain students.",
+  // What I want next: the home page's second paragraph and the CLI.
+  lookingFor:
+    "I’m looking for a full-stack or backend role in Burlington, in person or hybrid. Right now I’m a network technician at UVM, and I run Aaron Perkel LLC on the side.",
   // One line for the OG image subtitle and the Person description.
   tagline: "Full-stack developer building production web apps with Next.js, TypeScript, and Postgres.",
   stack: ["Next.js", "TypeScript", "Postgres"],

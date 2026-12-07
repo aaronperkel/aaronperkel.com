@@ -1,30 +1,25 @@
 @import "tailwindcss";
 
-/* Design tokens. Neutral, document-like: white/near-black in light mode,
-   inverted in dark mode. Links are underlined ink, not colored. */
+/* Design tokens. Light only, on purpose: a cool, slightly green-grey paper
+   with spruce ink. One warm accent, maple, carries every action. */
 @theme {
-  --color-page: #ffffff;
-  --color-ink: #171717;
-  --color-muted: #6f6f6f;
-  --color-rule: #e4e4e4;
+  --color-page: #f3f5f2;
+  --color-surface: #ffffff;
+  --color-ink: #14201b;
+  --color-muted: #55635c;
+  --color-rule: #d9dfdb;
+  --color-accent: #b4501c;
+  --color-accent-ink: #ffffff;
+  --color-live: #2f8a57;
 
-  --font-serif: var(--font-plex-serif), Georgia, serif;
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-page: #0a0a0a;
-    --color-ink: #ededed;
-    --color-muted: #969696;
-    --color-rule: #2a2a2a;
-  }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    color-scheme: light dark;
+    color-scheme: light;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -36,27 +31,60 @@
   body {
     background: var(--color-page);
     color: var(--color-ink);
-    line-height: 1.65;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01";
   }
 
-  /* Prose links: underlined ink, quiet until hovered */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  /* Prose links: underlined ink; the underline takes the accent on hover */
   a {
     color: var(--color-ink);
     text-decoration: underline;
-    text-decoration-color: var(--color-muted);
+    text-decoration-color: color-mix(in oklab, var(--color-muted) 70%, transparent);
+    text-decoration-thickness: 1px;
     text-underline-offset: 3px;
+    transition: text-decoration-color 150ms ease-out, color 150ms ease-out;
   }
 
   a:hover {
-    text-decoration-color: var(--color-ink);
+    text-decoration-color: var(--color-accent);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-ink);
-    outline-offset: 2px;
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  time,
+  .tabular {
+    font-variant-numeric: tabular-nums;
   }
 }
 
-@view-transition {
-  navigation: auto;
+/* The page column every section shares. */
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1.5rem;
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
 }
