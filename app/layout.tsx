@@ -34,7 +34,7 @@ export const metadata: Metadata = {
       { url: "/img/favicon-96x96.png", sizes: "96x96", type: "image/png" },
     ],
     apple: [{ url: "/img/apple-touch-icon.png", sizes: "180x180" }],
-    other: [{ rel: "mask-icon", url: "/img/favicon.svg", color: "#171717" }],
+    other: [{ rel: "mask-icon", url: "/img/favicon.svg", color: "#14201b" }],
   },
   manifest: "/img/site.webmanifest",
   appleWebApp: {
@@ -44,8 +44,11 @@ export const metadata: Metadata = {
   },
   // Pages override this with their own openGraph("/path") for a correct og:url.
   openGraph: openGraph("/"),
+  // X reads og:title/og:description when twitter: ones are absent, so only
+  // the card type and the shared image are set here.
   twitter: {
     card: "summary_large_image",
+    images: [{ url: "/opengraph-image", alt: `${identity.name} — ${identity.role.toLowerCase()}` }],
   },
 };
 
