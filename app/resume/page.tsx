@@ -25,15 +25,17 @@ const date = "font-mono text-[0.8rem] text-muted";
 export default function Resume() {
   return (
     <main className="wrap">
-      <PageHeader title="Resume">
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-6">
-          <p className={lede}>{resumeData.headline}</p>
+      <PageHeader
+        title="Resume"
+        action={
           <a href="/resume.pdf" className={btnPrimary}>
             <ArrowDown className="h-4 w-4" />
             Download PDF
           </a>
-        </div>
-        <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-[0.95rem]">
+        }
+      >
+        <p className={`mt-5 ${lede}`}>{resumeData.headline}</p>
+        <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[0.9rem]">
           {resumeData.contactInfo.map((item) => (
             <li key={item.label}>
               {item.href ? <a href={item.href}>{display(item)}</a> : <span className="text-muted">{item.label}</span>}

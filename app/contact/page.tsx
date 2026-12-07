@@ -31,12 +31,12 @@ export default function Contact() {
         </p>
       </PageHeader>
 
-      <ul className="grid gap-4 sm:grid-cols-2">
+      <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
         {rows.map(({ label, value, href, Icon }) => (
           <li key={label}>
             <a
               href={href}
-              className="group flex items-center gap-4 rounded-3xl border border-rule bg-surface p-5 text-ink no-underline shadow-[0_1px_2px_rgba(20,32,27,0.04)] transition-[border-color,box-shadow] duration-200 ease-out hover:border-accent hover:shadow-[0_16px_36px_-20px_rgba(20,32,27,0.3)]"
+              className="group flex items-center gap-4 rounded-2xl border border-rule bg-surface p-5 text-ink no-underline shadow-[0_1px_2px_rgba(20,32,27,0.04)] transition-[border-color,box-shadow] duration-200 ease-out hover:border-accent hover:shadow-[0_16px_36px_-20px_rgba(20,32,27,0.3)]"
             >
               <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-page text-accent">
                 <Icon className="h-5 w-5" />

@@ -1,8 +1,8 @@
-import { sectionTitle } from "@/components/ui";
+import { grid12, pageTitle, sectionTitle } from "@/components/ui";
 
-// A titled band: the heading sits in a left gutter on wide screens, the body
-// in the wider column beside it, with a rule above. About, Resume, Contact and
-// Services all read through this one shape.
+// A titled band: the heading sits in a four-column gutter on wide screens,
+// the body in the eight columns beside it, with a rule above. About, Resume,
+// Contact and Services all read through this one shape.
 export default function Section({
   title,
   children,
@@ -13,7 +13,7 @@ export default function Section({
   aside?: React.ReactNode;
 }) {
   return (
-    <section className="grid gap-x-12 gap-y-4 border-t border-rule py-10 md:grid-cols-12">
+    <section className={`${grid12} gap-y-4 border-t border-rule py-10 md:grid-cols-12`}>
       <div className="md:col-span-4">
         <h2 className={`${sectionTitle} text-[1.375rem]`}>{title}</h2>
         {aside}
@@ -23,13 +23,25 @@ export default function Section({
   );
 }
 
-export function PageHeader({ title, children }: { title: string; children?: React.ReactNode }) {
+// The top of every inner page. `action` sits in the last four columns,
+// bottom-aligned with the header copy, so it lands on the same line as the
+// content column's right edge below.
+export function PageHeader({
+  title,
+  children,
+  action,
+}: {
+  title: string;
+  children?: React.ReactNode;
+  action?: React.ReactNode;
+}) {
   return (
-    <header className="pt-10 pb-12 md:pt-16">
-      <h1 className="text-[clamp(2.5rem,5.5vw,4rem)] font-extrabold leading-[1] tracking-[-0.04em]">
-        {title}
-      </h1>
-      {children}
+    <header className={`${grid12} gap-y-6 pt-10 pb-10 md:grid-cols-12 md:items-end md:pt-16 md:pb-14`}>
+      <div className={action ? "md:col-span-8" : "md:col-span-12"}>
+        <h1 className={pageTitle}>{title}</h1>
+        {children}
+      </div>
+      {action && <div className="flex md:col-span-4 md:justify-end">{action}</div>}
     </header>
   );
 }

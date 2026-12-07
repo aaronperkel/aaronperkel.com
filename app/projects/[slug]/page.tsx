@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { openGraph } from "@/app/og";
 import { ArrowRight, ArrowUpRight, Lock } from "@/components/Icons";
 import { StatusDot } from "@/components/ProjectList";
-import { btnPrimary, btnSecondary, lede, pageTitle, sectionTitle } from "@/components/ui";
+import { blockGap, btnPrimary, btnSecondary, card, grid12, lede, pageTitle, sectionTitle } from "@/components/ui";
 import { featured, findProject } from "@/data/projects";
 
 // One short case study per featured project, all prerendered.
@@ -29,8 +29,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const h2 = `${sectionTitle} mb-4`;
-const panel =
-  "rounded-3xl border border-rule bg-surface shadow-[0_1px_2px_rgba(20,32,27,0.04),0_12px_32px_-18px_rgba(20,32,27,0.18)]";
+const fact = "py-4 first:pt-0";
+const factLabel = "text-[0.85rem] text-muted";
 
 export default async function ProjectPage({ params }: Props) {
   const project = findProject((await params).slug);
@@ -40,7 +40,7 @@ export default async function ProjectPage({ params }: Props) {
   const nextProject = featured[(index + 1) % featured.length];
 
   return (
-    <main className="wrap pt-8 md:pt-12">
+    <main className="wrap pt-8 md:pt-10">
       <Link
         href="/#work"
         className="inline-flex items-center gap-1.5 text-[0.95rem] font-medium text-muted no-underline hover:text-ink"
@@ -49,12 +49,12 @@ export default async function ProjectPage({ params }: Props) {
         All work
       </Link>
 
-      <header className="mt-6 grid gap-x-12 gap-y-6 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-8">
-          <h1 className={pageTitle}>{project.name}</h1>
-          <p className={`mt-3 ${lede}`}>{project.tagline}</p>
-        </div>
-        <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
+      {/* Title, tagline and links read down one left edge, then the
+          screenshot spans the full column. */}
+      <header className="mt-6">
+        <h1 className={pageTitle}>{project.name}</h1>
+        <p className={`mt-4 ${lede} md:text-xl`}>{project.tagline}</p>
+        <div className="mt-6 flex flex-wrap gap-3">
           {project.links.map((link, i) => (
             <a
               key={link.href}
@@ -84,44 +84,44 @@ export default async function ProjectPage({ params }: Props) {
           height={854}
           sizes="(max-width: 1152px) 100vw, 1072px"
           priority
-          className="mt-10 aspect-[3/2] w-full rounded-3xl border border-rule object-cover shadow-[0_24px_60px_-30px_rgba(20,32,27,0.35)]"
+          className="mt-10 aspect-[3/2] w-full rounded-2xl border border-rule object-cover object-left-top shadow-[0_24px_60px_-30px_rgba(20,32,27,0.35)]"
         />
       )}
 
-      <div className="mt-14 grid gap-x-14 gap-y-12 lg:grid-cols-12">
-        <aside className="lg:order-last lg:col-span-4">
-          <dl className={`${panel} p-6 text-[0.95rem] lg:sticky lg:top-6`}>
-            <div className="pb-4">
-              <dt className="text-[0.85rem] text-muted">Status</dt>
+      {/* Same 4/8 split as About and Resume: facts in the gutter, the
+          write-up in the content column. */}
+      <div className={`${grid12} mt-12 gap-y-12 border-t border-rule pt-10 md:mt-16 lg:grid-cols-12`}>
+        <aside className="lg:col-span-4 lg:pr-8">
+          <dl className="divide-y divide-rule text-[0.95rem] lg:sticky lg:top-8">
+            <div className={fact}>
+              <dt className={factLabel}>Status</dt>
               <dd className="mt-1 flex items-center gap-2 font-semibold">
                 <StatusDot status={project.status} />
                 {project.status}
               </dd>
             </div>
-            <div className="border-t border-rule py-4">
-              <dt className="text-[0.85rem] text-muted">Role</dt>
+            <div className={fact}>
+              <dt className={factLabel}>Role</dt>
               <dd className="mt-1">{project.role}</dd>
             </div>
-            <div className="border-t border-rule py-4">
-              <dt className="text-[0.85rem] text-muted">Timeline</dt>
+            <div className={fact}>
+              <dt className={factLabel}>Timeline</dt>
               <dd className="mt-1">{project.timeline}</dd>
             </div>
-            <div className="border-t border-rule pt-4">
-              <dt className="text-[0.85rem] text-muted">Stack</dt>
+            <div className={fact}>
+              <dt className={factLabel}>Stack</dt>
               <dd className="mt-2 flex flex-wrap gap-1.5">
                 {project.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full border border-rule bg-page px-2.5 py-0.5 font-mono text-[0.75rem] text-ink"
+                    className="rounded-full border border-rule bg-surface px-2.5 py-0.5 font-mono text-[0.75rem] text-ink"
                   >
                     {tech}
                   </span>
                 ))}
               </dd>
             </div>
-            {project.privateNote && (
-              <p className="mt-5 border-t border-rule pt-4 text-[0.9rem] text-muted">{project.privateNote}</p>
-            )}
+            {project.privateNote && <p className="pt-4 text-[0.9rem] text-muted">{project.privateNote}</p>}
           </dl>
         </aside>
 
@@ -144,7 +144,7 @@ export default async function ProjectPage({ params }: Props) {
           </section>
 
           {project.story && (
-            <section className={`${panel} p-7 md:p-9`}>
+            <section className={`${card} p-6 md:p-8`}>
               <h2 className="text-[0.95rem] font-semibold text-accent">A problem worth telling</h2>
               <h3 className="mt-2 text-2xl font-bold tracking-[-0.025em]">{project.story.title}</h3>
               <p className="mt-3 max-w-[42rem] text-lg leading-relaxed">{project.story.body}</p>
@@ -153,7 +153,7 @@ export default async function ProjectPage({ params }: Props) {
 
           <section>
             <h2 className={h2}>How it works</h2>
-            <div className="grid gap-x-10 gap-y-7 md:grid-cols-2">
+            <div className="grid gap-x-8 gap-y-7 md:grid-cols-2">
               {project.howItWorks.map((part) => (
                 <article key={part.title} className="border-t border-rule pt-4">
                   <h3 className="font-bold tracking-[-0.01em]">{part.title}</h3>
@@ -180,7 +180,7 @@ export default async function ProjectPage({ params }: Props) {
       {nextProject && nextProject.slug !== project.slug && (
         <Link
           href={`/projects/${nextProject.slug}`}
-          className={`${panel} group mt-20 flex items-center justify-between gap-6 p-6 text-ink no-underline md:p-8`}
+          className={`${card} ${blockGap} group flex items-center justify-between gap-6 p-6 text-ink no-underline md:p-8`}
         >
           <span>
             <span className="block text-[0.9rem] text-muted">Next project</span>

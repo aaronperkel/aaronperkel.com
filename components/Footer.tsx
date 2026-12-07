@@ -16,7 +16,7 @@ const external = [
 export default function Footer() {
   const item = "text-muted no-underline hover:text-ink";
   return (
-    <footer className="wrap mt-24">
+    <footer className="wrap mt-16 md:mt-24">
       <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-rule py-8 text-[0.9rem] text-muted">
       <p>
         © {new Date().getFullYear()} {identity.name} · Burlington, Vermont
