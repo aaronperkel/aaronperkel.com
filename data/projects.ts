@@ -55,7 +55,7 @@ export const featured: Project[] = [
     image: "/img/projects/catamount-sublets.webp",
     status: "Live",
     card: "Live · ~190 users · 93 listings",
-    role: "Designed, built, and run it solo",
+    role: "Designed, built, and run it solo (an Aaron Perkel LLC product)",
     timeline: "Mar 2025 – present (rebuilt Oct 2026)",
     stack: [
       "Next.js 16",
@@ -149,7 +149,7 @@ export const featured: Project[] = [
     image: "/img/projects/lejer.webp",
     status: "Live",
     card: "Live · public demo · open source",
-    role: "Designed, built, and run it solo",
+    role: "Designed, built, and run it solo (an Aaron Perkel LLC product)",
     timeline: "Oct 2026 – present",
     stack: [
       "Next.js 16",
