@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-// "Work" is the home page's project section, so it lights up there and on
-// every case study. /services lives in the footer and on /about — the nav is
-// for the work itself.
+// "Work" goes to the top of the home page, not to its #work anchor: the
+// project list starts right under the hero, and people reach for this link
+// to get home. It lights up there and on every case study. /services lives in
+// the footer and on /about — the nav is for the work itself.
 const links = [
-  { href: "/#work", label: "Work", active: (p: string) => p === "/" || p.startsWith("/projects") },
+  { href: "/", label: "Work", active: (p: string) => p === "/" || p.startsWith("/projects") },
   { href: "/about", label: "About" },
   { href: "/resume", label: "Resume" },
 ];
