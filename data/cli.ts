@@ -1,20 +1,26 @@
 // Content for the curl/CLI experience (ported from the old Cloudflare Worker).
 // Served by app/cli/[page]/route.ts when proxy.ts detects a CLI user agent.
 //
-// Styling mirrors the site theme in ANSI: no color, just ink — bold headings,
-// dim for muted text and hairline rules, underline for links (the site
-// underlines links rather than coloring them). Pad raw text BEFORE applying
+// The landing page follows the site's home page: headline, intro, at a glance,
+// selected work, then where to go next. /links has the fuller project list.
+//
+// Styling mirrors the site theme in ANSI: ink text, bold headings, dim for
+// muted text and hairline rules, and the maple accent on links, which stay
+// underlined so they read without color. Pad raw text BEFORE applying
 // styles so escape codes don't break column alignment. Keep visible lines
 // ≤ 72 columns so nothing wraps in a default 80-column terminal.
 
+import { glance } from "@/data/glance";
 import { identity } from "@/data/identity";
-import { featured, otherProjects } from "@/data/projects";
+import { featured, otherProjects, type Project } from "@/data/projects";
 
 const style = (code: string, s: string) => `\x1b[${code}m${s}\x1b[0m`;
 const bold = (s: string) => style("1", s);
 const dim = (s: string) => style("2", s);
 const note = (s: string) => style("2;3", s); // dim italic — comments/taglines
-const link = (s: string) => style("4", s);
+// 256-color 130 (#af5f00) is the closest match to --color-accent (#b4501c) that
+// every common terminal shows, and it reads on light and dark backgrounds.
+const link = (s: string) => style("4;38;5;130", s);
 
 const RULE_WIDTH = 64;
 
@@ -35,32 +41,65 @@ const wrap = (text: string, width = RULE_WIDTH) => {
   return lines;
 };
 
-// "── LINKS ────────…" — the site's hairline rules + uppercase mono labels.
+// "── Selected work ────…": the site's hairline rules and its own headings.
 const section = (label: string) =>
-  dim("── ") +
-  bold(label.toUpperCase()) +
-  " " +
-  dim("─".repeat(RULE_WIDTH - label.length - 4));
+  dim("── ") + bold(label) + " " + dim("─".repeat(RULE_WIDTH - label.length - 4));
 
-const row = (label: string, url: string) => dim(label.padEnd(10)) + link(url);
+const LABEL_COL = 11;
+const row = (label: string, url: string) => dim(label.padEnd(LABEL_COL)) + link(url);
 
+// Shared by the landing page and /links so the two lists can't drift.
+const linkRows = [
+  row("web", identity.site),
+  row("projects", `${identity.site}/projects`),
+  row("about", `${identity.site}/about`),
+  row("resume", `${identity.site}/resume`),
+  row("pdf", `${identity.site}${identity.resumePdf}`),
+  row("contact", `${identity.site}/contact`),
+  row("services", `${identity.site}/services`),
+  row("github", identity.github),
+  row("linkedin", identity.linkedin),
+  row("email", identity.email),
+];
+
+// Commands need -L: a bare hostname goes over http, which only answers with a
+// redirect to https, and curl doesn't follow redirects by default.
 const cmd = (c: string, comment: string) =>
   dim("$ ") + c.padEnd(33) + note(`# ${comment}`);
 
 const endpoint = (path: string, comment: string) =>
   path.padEnd(12) + note(`# ${comment}`);
 
-// Wide enough for the longest project name plus a two-space gutter. Taglines
-// wrap within the remaining columns, continuation lines indented to match.
-const PROJECT_COL = 23;
-const indent = " ".repeat(PROJECT_COL);
-const project = (name: string, tagline: string, url: string) =>
-  [
-    ...wrap(tagline, RULE_WIDTH - PROJECT_COL).map(
-      (line, i) => (i === 0 ? name.padEnd(PROJECT_COL) : indent) + note(line),
-    ),
-    indent + link(url),
-  ].join("\n");
+// Same label column as row(); long values wrap under themselves.
+const fact = (label: string, value: string) =>
+  wrap(value, RULE_WIDTH - LABEL_COL).map(
+    (line, i) => dim((i === 0 ? label : "").padEnd(LABEL_COL)) + line,
+  );
+
+// The site's status dot: filled green when live, a hollow maple ring when not.
+const dot = (status: string) =>
+  status.startsWith("Live") ? style("38;5;29", "●") : style("38;5;130", "○");
+
+// Scheme dropped (like the commands) to stay within 72 columns.
+const bare = (url: string) => link(url.replace(/^https:\/\//, ""));
+
+// Dot, name, then wrapped details and the case-study link in one column wide
+// enough for the longest project name plus a two-space gutter.
+const NAME_COL = 23;
+const DETAIL_COL = NAME_COL + 2;
+const indent = " ".repeat(DETAIL_COL);
+const project = (p: Project, details: string[]) => {
+  const lines = [
+    ...details,
+    bare(`${identity.site}/projects/${p.slug}`),
+  ];
+  return lines.map((line, i) =>
+    i === 0 ? `${dot(p.status)} ${bold(p.name.padEnd(NAME_COL))}${line}` : indent + line,
+  );
+};
+
+const detail = (text: string, paint: (s: string) => string) =>
+  wrap(text, RULE_WIDTH - DETAIL_COL + 2).map(paint);
 
 // ---- Header: "AARON PERKEL" in half-block caps (46 cols, 2 rows). ----
 export const headerTxt = [
@@ -69,63 +108,58 @@ export const headerTxt = [
 ].join("\n");
 
 export const landing = [
-  bold(identity.role),
+  bold(identity.headline),
   "",
   ...wrap(identity.intro),
   "",
-  ...wrap(identity.now),
+  section("At a glance"),
   "",
-  section("links"),
+  ...fact("Based in", `${identity.location.city}, ${identity.location.region}`),
+  ...glance.flatMap((g) => fact(g.label, g.value)),
   "",
-  row("web", identity.site),
-  row("projects", `${identity.site}/projects`),
-  row("about", `${identity.site}/about`),
-  row("resume", `${identity.site}/resume`),
-  row("contact", `${identity.site}/contact`),
-  row("github", identity.github),
-  row("linkedin", identity.linkedin),
-  row("email", identity.email),
+  section("Selected work"),
   "",
-  section("legend"),
+  ...featured.flatMap((p) => project(p, detail(p.card, dim))),
   "",
-  cmd("curl aaronperkel.com", "this page"),
-  cmd("curl aaronperkel.com/links", "links + projects"),
-  cmd("curl aaronperkel.com/json", "the above, as JSON"),
-  cmd("curl aaronperkel.com/help", "every endpoint"),
-  cmd("curl -OJ aaronperkel.com/vcard", "contact card (.vcf)"),
+  section("Links"),
+  "",
+  ...linkRows,
+  "",
+  section("Commands"),
+  "",
+  cmd("curl -L aaronperkel.com", "this page"),
+  cmd("curl -L aaronperkel.com/links", "links + every project"),
+  cmd("curl -L aaronperkel.com/json", "links + projects, as JSON"),
+  cmd("curl -L aaronperkel.com/help", "every endpoint"),
+  cmd("curl -LOJ aaronperkel.com/vcard", "contact card (.vcf)"),
 ].join("\n");
 
 export const linksTxt = [
-  section("links"),
+  section("Links"),
   "",
-  row("web", identity.site),
-  row("projects", `${identity.site}/projects`),
-  row("about", `${identity.site}/about`),
-  row("resume", `${identity.site}/resume`),
-  row("contact", `${identity.site}/contact`),
-  row("services", `${identity.site}/services`),
-  row("github", identity.github),
-  row("linkedin", identity.linkedin),
-  row("email", identity.email),
+  ...linkRows,
   "",
-  section("projects"),
+  section("Selected work"),
   "",
-  ...featured.flatMap((p) => [
-    // Scheme dropped (like the legend's commands) to stay within 72 columns.
-    project(p.name, p.tagline, `aaronperkel.com/projects/${p.slug}`),
-    "",
-  ]),
-  ...otherProjects.map((p) => p.name.padEnd(PROJECT_COL) + link(p.links[0].href)),
+  ...featured.flatMap((p) => [...project(p, [...detail(p.card, dim), ...detail(p.tagline, note)]), ""]),
+  section("Smaller projects"),
+  "",
+  ...otherProjects.map((p) => `  ${bold(p.name.padEnd(NAME_COL))}${bare(p.links[0].href)}`),
 ].join("\n");
 
 export const helpTxt = [
-  section("endpoints"),
+  section("Endpoints"),
   "",
   endpoint("/", "landing page"),
-  endpoint("/links", "links + projects (also /projects)"),
+  endpoint("/links", "links + every project (also /projects)"),
   endpoint("/json", "links + projects, as JSON"),
   endpoint("/help", "this page"),
-  endpoint("/vcard", "contact card (.vcf) — works in a browser too"),
+  endpoint("/vcard", "contact card (.vcf), works in a browser too"),
+  "",
+  section("Usage"),
+  "",
+  cmd("curl -L aaronperkel.com/links", "-L follows the https redirect"),
+  cmd("curl -LOJ aaronperkel.com/vcard", "saves Aaron-Perkel.vcf"),
 ].join("\n");
 
 export const cliJson = {
@@ -142,6 +176,7 @@ export const cliJson = {
     { title: "Home", url: `${identity.site}/` },
     { title: "About", url: `${identity.site}/about` },
     { title: "Resume", url: `${identity.site}/resume` },
+    { title: "Resume (PDF)", url: `${identity.site}${identity.resumePdf}` },
     { title: "Contact", url: `${identity.site}/contact` },
     { title: "Services", url: `${identity.site}/services` },
   ],
@@ -151,6 +186,11 @@ export const cliJson = {
     status: p.status,
     caseStudy: `${identity.site}/projects/${p.slug}`,
     url: p.links[0]?.href ?? null,
+  })),
+  otherProjects: otherProjects.map((p) => ({
+    title: p.name,
+    summary: p.summary,
+    url: p.links[0].href,
   })),
 };
 

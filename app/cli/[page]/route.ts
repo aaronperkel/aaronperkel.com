@@ -1,6 +1,6 @@
 import { headerTxt, landing, linksTxt, helpTxt, cliJson } from "@/data/cli";
 
-// Prerender all four pages at build time so `curl aaronperkel.com` hits the
+// Prerender all four pages at build time so `curl -L aaronperkel.com` hits the
 // CDN instead of cold-starting a function (headers are preserved, like resume.pdf).
 export const dynamic = "force-static";
 
