@@ -1,8 +1,8 @@
 // Content for the curl/CLI experience (ported from the old Cloudflare Worker).
 // Served by app/cli/[page]/route.ts when proxy.ts detects a CLI user agent.
 //
-// The landing page follows the site's home page: headline, intro, at a glance,
-// selected work, then where to go next. /links has the fuller project list.
+// The landing page stays short enough for one 80x24 terminal screen: headline,
+// intro, at a glance, and one line pointing on. Projects and links are in /links.
 //
 // Styling mirrors the site theme in ANSI: ink text, bold headings, dim for
 // muted text and hairline rules, and the maple accent on links, which stay
@@ -48,7 +48,6 @@ const section = (label: string) =>
 const LABEL_COL = 11;
 const row = (label: string, url: string) => dim(label.padEnd(LABEL_COL)) + link(url);
 
-// Shared by the landing page and /links so the two lists can't drift.
 const linkRows = [
   row("web", identity.site),
   row("projects", `${identity.site}/projects`),
@@ -117,21 +116,7 @@ export const landing = [
   ...fact("Based in", `${identity.location.city}, ${identity.location.region}`),
   ...glance.flatMap((g) => fact(g.label, g.value)),
   "",
-  section("Selected work"),
-  "",
-  ...featured.flatMap((p) => project(p, detail(p.card, dim))),
-  "",
-  section("Links"),
-  "",
-  ...linkRows,
-  "",
-  section("Commands"),
-  "",
-  cmd("curl -L aaronperkel.com", "this page"),
-  cmd("curl -L aaronperkel.com/links", "links + every project"),
-  cmd("curl -L aaronperkel.com/json", "links + projects, as JSON"),
-  cmd("curl -L aaronperkel.com/help", "every endpoint"),
-  cmd("curl -LOJ aaronperkel.com/vcard", "contact card (.vcf)"),
+  cmd("curl -L aaronperkel.com/links", "projects + links; /help lists more"),
 ].join("\n");
 
 export const linksTxt = [
