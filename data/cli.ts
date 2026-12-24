@@ -5,10 +5,10 @@
 // intro, at a glance, and one line pointing on. Projects and links are in /links.
 //
 // Styling mirrors the site theme in ANSI: ink text, bold headings, dim for
-// muted text and hairline rules, and the maple accent on links, which stay
+// muted text, and the maple accent on the name, rules and links, which stay
 // underlined so they read without color. Pad raw text BEFORE applying
 // styles so escape codes don't break column alignment. Keep visible lines
-// ≤ 72 columns so nothing wraps in a default 80-column terminal.
+// ≤ 74 columns so nothing wraps in a default 80-column terminal.
 
 import { glance } from "@/data/glance";
 import { identity } from "@/data/identity";
@@ -20,6 +20,7 @@ const dim = (s: string) => style("2", s);
 const note = (s: string) => style("2;3", s); // dim italic — comments/taglines
 // 256-color 130 (#af5f00) is the closest match to --color-accent (#b4501c) that
 // every common terminal shows, and it reads on light and dark backgrounds.
+const accent = (s: string) => style("38;5;130", s);
 const link = (s: string) => style("4;38;5;130", s);
 
 const RULE_WIDTH = 64;
@@ -43,7 +44,7 @@ const wrap = (text: string, width = RULE_WIDTH) => {
 
 // "── Selected work ────…": the site's hairline rules and its own headings.
 const section = (label: string) =>
-  dim("── ") + bold(label) + " " + dim("─".repeat(RULE_WIDTH - label.length - 4));
+  accent("── ") + bold(label) + " " + dim("─".repeat(RULE_WIDTH - label.length - 4));
 
 const LABEL_COL = 11;
 const row = (label: string, url: string) => dim(label.padEnd(LABEL_COL)) + link(url);
@@ -64,22 +65,27 @@ const linkRows = [
 // Commands need -L: a bare hostname goes over http, which only answers with a
 // redirect to https, and curl doesn't follow redirects by default.
 const cmd = (c: string, comment: string) =>
-  dim("$ ") + c.padEnd(33) + note(`# ${comment}`);
+  dim("$ ") +
+  c.replace(/aaronperkel\.com\S*/, link) +
+  " ".repeat(33 - c.length) +
+  note(`# ${comment}`);
 
 const endpoint = (path: string, comment: string) =>
   path.padEnd(12) + note(`# ${comment}`);
 
 // Same label column as row(); long values wrap under themselves.
+// Wide enough that every glance fact fits on one line.
+const FACT_WIDTH = 62;
 const fact = (label: string, value: string) =>
-  wrap(value, RULE_WIDTH - LABEL_COL).map(
+  wrap(value, FACT_WIDTH).map(
     (line, i) => dim((i === 0 ? label : "").padEnd(LABEL_COL)) + line,
   );
 
 // The site's status dot: filled green when live, a hollow maple ring when not.
 const dot = (status: string) =>
-  status.startsWith("Live") ? style("38;5;29", "●") : style("38;5;130", "○");
+  status.startsWith("Live") ? style("38;5;29", "●") : accent("○");
 
-// Scheme dropped (like the commands) to stay within 72 columns.
+// Scheme dropped (like the commands) to stay within 74 columns.
 const bare = (url: string) => link(url.replace(/^https:\/\//, ""));
 
 // Dot, name, then wrapped details and the case-study link in one column wide
@@ -100,10 +106,13 @@ const project = (p: Project, details: string[]) => {
 const detail = (text: string, paint: (s: string) => string) =>
   wrap(text, RULE_WIDTH - DETAIL_COL + 2).map(paint);
 
-// ---- Header: "AARON PERKEL" in half-block caps (46 cols, 2 rows). ----
+// ---- Header: "AARON PERKEL" in half-block caps (68 cols, 3 rows), maple. ----
+// The leading blank line keeps it off the shell prompt above.
 export const headerTxt = [
-  "▄▀█ ▄▀█ █▀█ █▀█ █▄ █   █▀█ █▀▀ █▀█ █▄▀ █▀▀ █",
-  "█▀█ █▀█ █▀▄ █▄█ █ ▀█   █▀▀ ██▄ █▀▄ █ █ ██▄ █▄▄",
+  "",
+  accent("▄█▀█▄ ▄█▀█▄ ██▀█▄ ▄█▀█▄ ██▄ ██   ██▀█▄ ██▀▀▀ ██▀█▄ ██ ██ ██▀▀▀ ██"),
+  accent("██▄██ ██▄██ ██▄█▀ ██ ██ ██▀███   ██▄█▀ ██▀▀  ██▄█▀ ████  ██▀▀  ██"),
+  accent("██ ██ ██ ██ ██ ██ ▀█▄█▀ ██  ██   ██    ██▄▄▄ ██ ██ ██ ██ ██▄▄▄ ██▄▄▄"),
 ].join("\n");
 
 export const landing = [
