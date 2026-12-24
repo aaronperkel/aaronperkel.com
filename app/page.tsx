@@ -3,24 +3,13 @@ import { openGraph } from "@/app/og";
 import { ArrowDown, GitHub, LinkedIn, Mail } from "@/components/Icons";
 import { FeaturedProjects, OtherProjects } from "@/components/ProjectList";
 import { blockGap, btnPrimary, btnSecondary, grid12 } from "@/components/ui";
+import { glance } from "@/data/glance";
 import { identity } from "@/data/identity";
-import { featured } from "@/data/projects";
-import { resumeData } from "@/data/resume";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: openGraph("/"),
 };
-
-// Counted from the project data so it can't drift from the cards below.
-const liveApps = featured.filter((p) => p.status.startsWith("Live")).length;
-
-const glance = [
-  { label: "Now", value: `${identity.currentRole.title}, ${identity.currentRole.org}` },
-  { label: "Building", value: `${identity.business}, software for small businesses and nonprofits` },
-  { label: "Education", value: `${resumeData.education[0].degree?.split(",")[0]}, UVM, finished in three years` },
-  { label: "Shipping", value: `${liveApps} live apps, the largest with ~190 users` },
-];
 
 const iconLink =
   "inline-flex h-10 w-10 items-center justify-center rounded-full border border-rule bg-surface text-muted no-underline transition-colors duration-150 hover:border-ink hover:text-ink";
