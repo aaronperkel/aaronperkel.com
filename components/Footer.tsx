@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CopyCommand from "@/components/CopyCommand";
 import { identity } from "@/data/identity";
 
 // YouTube/Instagram stay in the layout's Person schema (sameAs) but not here:
@@ -18,9 +19,14 @@ export default function Footer() {
   return (
     <footer className="wrap mt-16 md:mt-24">
       <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-rule py-6 text-[0.9rem] text-muted">
-      <p>
-        © {new Date().getFullYear()} {identity.name} · Burlington, Vermont
-      </p>
+      <div>
+        <p>
+          © {new Date().getFullYear()} {identity.name} · Burlington, Vermont
+        </p>
+        {/* The site's terminal version (data/cli.ts). -L because the plain
+            http address redirects to https. */}
+        <CopyCommand command="curl -L aaronperkel.com" />
+      </div>
       <ul className="flex flex-wrap gap-x-5">
         {internal.map((l) => (
           <li key={l.href}>
